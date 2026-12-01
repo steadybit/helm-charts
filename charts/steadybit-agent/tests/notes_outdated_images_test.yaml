@@ -65,18 +65,6 @@ tests:
       - matchRegex:
           path: raw
           pattern: "steadybit/extension-auto-registration-kubernetes:v0.0.1 \\(default: v[0-9.]+, set via agent.extensions.autoregistration.image.tag\\)"
-  - it: should not warn about the autoregistration image when the legacy autoregistration is used
-    set:
-      agent:
-        extensions:
-          autoregistration:
-            useLegacyAutoregistration: true
-            image:
-              tag: v0.0.1
-    asserts:
-      - notMatchRegex:
-          path: raw
-          pattern: outdated container images
   - it: should not warn when the default images are used
     asserts:
       - notMatchRegex:

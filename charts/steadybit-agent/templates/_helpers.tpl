@@ -138,13 +138,11 @@ steadybit-agent.images lists the images checked by steadybit-agent.isOutdatedTag
   tag: {{ .Values.image.tag | default .Chart.AppVersion | quote }}
   default: {{ .Chart.AppVersion | quote }}
   value: image.tag
-{{- if not .Values.agent.extensions.autoregistration.useLegacyAutoregistration }}
 {{- $default := include "steadybit-agent.autoregistration.defaultTag" . }}
 - name: {{ .Values.agent.extensions.autoregistration.image.name | quote }}
   tag: {{ .Values.agent.extensions.autoregistration.image.tag | default $default | quote }}
   default: {{ $default | quote }}
   value: agent.extensions.autoregistration.image.tag
-{{- end }}
 {{- end -}}
 
 {{/*

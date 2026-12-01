@@ -34,7 +34,6 @@
             {{- toYaml .Values.podSecurityContext | nindent 8 }}
         {{- end }}
       containers:
-        {{- if not .Values.agent.extensions.autoregistration.useLegacyAutoregistration }}
         {{- $globalImage := dig "image" dict (.Values.global | default dict) }}
         {{- $autoregistrationImage := .Values.agent.extensions.autoregistration.image }}
         {{- $autoregistrationChart := dict "AppVersion" (include "steadybit-agent.autoregistration.defaultTag" .) }}
@@ -86,7 +85,6 @@
             - name: STEADYBIT_EXTENSION_MATCH_LABELS_EXCLUDE
               value: {{ include "matchLabelsJson" .Values.agent.extensions.autoregistration.matchLabelsExclude | quote }}
             {{- end }}
-        {{- end }}
         - name: steadybit-agent
           image: {{ include "extensionlib.image" . }}
           imagePullPolicy: {{ include "extensionlib.imagePullPolicy" . }}
@@ -205,38 +203,10 @@
             - name: STEADYBIT_AGENT_API_AUTH_ENABLED
               value: "false"
             {{- end }}
-            {{ if .Values.agent.extensions.autoregistration.useLegacyAutoregistration -}}
-            {{ $matchLabelCounter := 0 | int }}
-            {{- range $key, $value := .Values.agent.extensions.autoregistration.matchLabels }}
-            - name: STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELS_{{$matchLabelCounter}}_KEY
-              value: {{ $key }}
-            - name: STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELS_{{$matchLabelCounter}}_VALUE
-              value: {{ $value }}
-            {{ $matchLabelCounter = add1 $matchLabelCounter }}
-            {{- end }}
-            {{ $matchLabelExcludeCounter := 0 | int }}
-            {{- range $key, $value := .Values.agent.extensions.autoregistration.matchLabelsExclude }}
-            - name: STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELSEXCLUDE_{{$matchLabelExcludeCounter}}_KEY
-              value: {{ $key }}
-            - name: STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELSEXCLUDE_{{$matchLabelExcludeCounter}}_VALUE
-              value: {{ $value }}
-            {{ $matchLabelExcludeCounter = add1 $matchLabelExcludeCounter }}
-            {{- end }}
-            {{ if and (not (eq .Values.agent.extensions.autoregistration.namespace "*")) .Values.agent.extensions.autoregistration.namespace -}}
-            - name: STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_NAMESPACE
-              value: {{ .Values.agent.extensions.autoregistration.namespace | quote }}
-            {{ end -}}
-            {{ if not .Values.agent.extensions.autoregistration.namespace -}}
-            - name: STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_NAMESPACE
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.namespace
-            {{ end -}}
-            {{ end -}}
-            {{ if not .Values.agent.extensions.autoregistration.useLegacyAutoregistration -}}
+            {{- /* Current agents have no Kubernetes API client and ignore this; it keeps older, pinned agent
+                   images from running their removed in-agent autoregistration next to the sidecar. */}}
             - name: STEADYBIT_AGENT_DISABLE_KUBERNETES_ACCESS
               value: "true"
-            {{ end -}}
             {{- if include "steadybit-agent.oomScoreAdjEnabled" . }}
             - name: STEADYBIT_AGENT_OOM_SCORE_ADJ
               value: {{ .Values.agent.oomScoreAdj.value | quote }}
