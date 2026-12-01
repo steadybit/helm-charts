@@ -136,13 +136,17 @@
               valueFrom:
                 fieldRef:
                   fieldPath: status.podIP
-            {{- /* Agents since 2.4.2 read STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME and then ignore the legacy
-                   STEADYBIT_KUBERNETES_CLUSTER_NAME without a deprecation warning; older, pinned agent images
-                   only read the legacy name. */}}
+            {{- /* Agents since 2.4.2 read the STEADYBIT_AGENT_KUBERNETES_* names and then ignore the legacy
+                   STEADYBIT_KUBERNETES_* ones without a deprecation warning; older agents only read the legacy names. */}}
+            {{- $distribution := ternary "openshift" "kubernetes" (.Capabilities.APIVersions.Has "security.openshift.io/v1/SecurityContextConstraints") }}
             - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
               value: {{ .Values.global.clusterName | quote }}
+            - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+              value: {{ $distribution | quote }}
             - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
               value: {{ .Values.global.clusterName | quote }}
+            - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+              value: {{ $distribution | quote }}
             - name: STEADYBIT_AGENT_POD_NAME
               valueFrom:
                 fieldRef:

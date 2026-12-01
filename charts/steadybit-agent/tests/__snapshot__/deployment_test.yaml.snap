@@ -92,8 +92,12 @@ manifest should match snapshot:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -271,8 +275,12 @@ should add aws account id from values:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -442,8 +450,12 @@ should add extra volumes and mount:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -627,8 +639,12 @@ should add match labels:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -806,8 +822,12 @@ should add proxy configuration:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -996,8 +1016,12 @@ should apply extra pod labels:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -1165,8 +1189,12 @@ should render redis settings:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -1351,8 +1379,12 @@ should set priorityClassName from global:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -1531,8 +1563,12 @@ should set priorityClassName from simple string:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -1701,8 +1737,12 @@ should use deployment with hostPath provider:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -1879,8 +1919,12 @@ using extensions with mtls from containerpath:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -2074,8 +2118,12 @@ using extensions with mtls from secrets:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -2271,8 +2319,12 @@ using image pull secrets with debug json log:
                       fieldPath: status.podIP
                 - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
+                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
