@@ -90,6 +90,10 @@ manifest should match snapshot:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -269,6 +273,10 @@ should add aws account id from values:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -440,6 +448,10 @@ should add extra volumes and mount:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -625,6 +637,10 @@ should add match labels:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -804,6 +820,10 @@ should add proxy configuration:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -994,6 +1014,10 @@ should apply extra pod labels:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -1163,6 +1187,10 @@ should render redis settings:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -1349,6 +1377,10 @@ should set priorityClassName from global:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -1529,6 +1561,10 @@ should set priorityClassName from simple string:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -1699,6 +1735,10 @@ should use deployment with hostPath provider:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: null
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: null
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -1877,6 +1917,10 @@ using extensions with mtls from containerpath:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -2072,6 +2116,10 @@ using extensions with mtls from secrets:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
@@ -2269,6 +2317,10 @@ using image pull secrets with debug json log:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
+                - name: STEADYBIT_AGENT_KUBERNETES_DISTRIBUTION
+                  value: kubernetes
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
                 - name: STEADYBIT_KUBERNETES_DISTRIBUTION
