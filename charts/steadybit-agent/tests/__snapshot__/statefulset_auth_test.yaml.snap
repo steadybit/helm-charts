@@ -79,10 +79,10 @@ using oauth2 with mtls from containerPath and token uri:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
-                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
-                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
@@ -256,10 +256,10 @@ using oauth2 with mtls from secrets:
                   valueFrom:
                     fieldRef:
                       fieldPath: status.podIP
+                - name: STEADYBIT_AGENT_KUBERNETES_CLUSTER_NAME
+                  value: test
                 - name: STEADYBIT_KUBERNETES_CLUSTER_NAME
                   value: test
-                - name: STEADYBIT_KUBERNETES_DISTRIBUTION
-                  value: kubernetes
                 - name: STEADYBIT_AGENT_POD_NAME
                   valueFrom:
                     fieldRef:
