@@ -35,19 +35,6 @@ tests:
           provider: agent-key
     asserts:
       - matchSnapshot: {}
-  - it: should warn about internal extension autoregistration
-    set:
-      global:
-        clusterName: test
-      agent:
-        key: abcdefg
-        auth:
-          provider: agent-key
-        extensions:
-          autoregistration:
-            useLegacyAutoregistration: true
-    asserts:
-      - matchSnapshot: {}
   - it: should inform about missing limits
     set:
       global:

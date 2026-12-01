@@ -188,33 +188,6 @@ tests:
     asserts:
       - matchSnapshot: { }
 
-  - it: should use old kubernetes autoregistration
-    set:
-      agent:
-        key: abcdefg
-        extensions:
-          autoregistration:
-            useLegacyAutoregistration: true
-            matchLabels:
-              some-label: some-value
-              another-label: another-value
-            matchLabelsExclude:
-              exclude-me: true
-              exclude-me-too: true
-    asserts:
-      - matchSnapshot: { }
-
-  - it: should use old kubernetes autoregistration with all namespaces
-    set:
-      agent:
-        key: abcdefg
-        extensions:
-          autoregistration:
-            useLegacyAutoregistration: true
-            namespace: "*"
-    asserts:
-      - matchSnapshot: { }
-
   - it: should use extension kubernetes autoregistration with all namespaces
     set:
       agent:

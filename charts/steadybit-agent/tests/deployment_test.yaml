@@ -251,10 +251,8 @@ tests:
     asserts:
       - matchSnapshot: { }
 
-  - it: should use old internal extension autoregistration
+  - it: should keep the autoregistration sidecar when the removed useLegacyAutoregistration is still set
     set:
-      global:
-        clusterName: test
       agent:
         identifier: abcdefg
         key: abcdefg
@@ -266,7 +264,16 @@ tests:
           autoregistration:
             useLegacyAutoregistration: true
     asserts:
-      - matchSnapshot: { }
+      - template: deployment.yaml
+        equal:
+          path: spec.template.spec.containers[0].name
+          value: steadybit-agent-kubernetes-autoregistration
+      - template: deployment.yaml
+        contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: STEADYBIT_AGENT_DISABLE_KUBERNETES_ACCESS
+            value: "true"
 
   - it: should fail if deprecated priorityClassName.use is used
     set:

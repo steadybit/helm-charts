@@ -220,8 +220,6 @@ agent:
       matchLabelsExclude: {}
       # agent.extensions.autoregistration.namespace -- optional - the namespace in which the extension-pods are discovered. If namespace is `null`, the Release.Namespace is used. If namespace is `"*"`, all namespaces are used.
       namespace: null
-      # agent.extensions.autoregistration.useLegacyAutoregistration -- DEPRECATED: use the internal autoregistration mechanism of the steadybit agent instead of the extension-auto-registration-kubernetes sidecar.
-      useLegacyAutoregistration: false
       image:
         # agent.extensions.autoregistration.image.registry -- The container registry to use of the steadybit extension-auto-registration-kubernetes. Defaults to global.image.registry or ghcr.io.
         registry: null

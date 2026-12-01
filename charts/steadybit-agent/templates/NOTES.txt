@@ -65,12 +65,6 @@ You can get the logs for all of the agents with `kubectl logs`:
 
 {{- end }}
 
-{{- if .Values.agent.extensions.autoregistration.useLegacyAutoregistration }}
-
-#### WARNING: agent.extensions.autoregistration.useLegacyAutoregistration is set to true. The internal autoregistration is deprecated and will be removed in future releases. ####
-
-{{- end }}
-
 {{- if or (not .Values.resources.limits.memory) (not .Values.resources.limits.cpu) }}
 
 #### WARNING: Consider defining resource limits to prevent potential resource exhaustion. (.Values.resources.limits.memory / .Values.resources.limits.cpu)
