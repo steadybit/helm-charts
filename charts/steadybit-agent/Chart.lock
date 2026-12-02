@@ -13,7 +13,7 @@ dependencies:
   version: 1.1.62
 - name: steadybit-extension-container
   repository: https://steadybit.github.io/extension-container
-  version: 1.5.41
+  version: 1.5.42
 - name: steadybit-extension-datadog
   repository: https://steadybit.github.io/extension-datadog
   version: 1.5.47
@@ -92,5 +92,5 @@ dependencies:
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
   version: 1.1.46
-digest: sha256:698c58da81937e2663a63c377223e5fb70f7f7b541551b5eac9c0cdabd3dd47c
-generated: "2026-12-01T06:26:28.220964059Z"
+digest: sha256:ff2437171597ee12adfb7f09e3bdda29c3d5f7cf1193d96fd5278c241ad65a29
+generated: "2026-12-02T06:25:39.735986245Z"
