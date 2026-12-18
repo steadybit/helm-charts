@@ -82,7 +82,7 @@ dependencies:
   version: 1.0.50
 - name: steadybit-extension-redis
   repository: https://steadybit.github.io/extension-redis
-  version: 1.0.43
+  version: 1.0.44
 - name: steadybit-extension-splunk
   repository: https://steadybit.github.io/extension-splunk
   version: 1.0.40
@@ -92,5 +92,5 @@ dependencies:
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
   version: 1.1.48
-digest: sha256:0eb47fd827132bb76761ac10e2e6c0d652708acacbb9f53e5b4c17d40943d0d0
-generated: "2026-12-18T06:16:34.714480523Z"
+digest: sha256:aaf8a86467ebd18fe7b7ba83bb73bbb3e8c009cc247484a32fb03f83e15cb482
+generated: "2026-12-18T10:02:07.763433865Z"
