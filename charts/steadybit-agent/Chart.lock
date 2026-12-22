@@ -7,25 +7,25 @@ dependencies:
   version: 1.2.48
 - name: steadybit-extension-aws
   repository: https://steadybit.github.io/extension-aws
-  version: 2.3.4
+  version: 2.3.5
 - name: steadybit-extension-azure
   repository: https://steadybit.github.io/extension-azure
   version: 1.1.64
 - name: steadybit-extension-container
   repository: https://steadybit.github.io/extension-container
-  version: 1.5.46
+  version: 1.5.47
 - name: steadybit-extension-datadog
   repository: https://steadybit.github.io/extension-datadog
-  version: 1.5.49
+  version: 1.5.50
 - name: steadybit-extension-debug
   repository: https://steadybit.github.io/extension-debug
   version: 1.0.50
 - name: steadybit-extension-dynatrace
   repository: https://steadybit.github.io/extension-dynatrace
-  version: 1.1.55
+  version: 1.1.56
 - name: steadybit-extension-gatling
   repository: https://steadybit.github.io/extension-gatling
-  version: 1.1.77
+  version: 1.1.79
 - name: steadybit-extension-gcp
   repository: https://steadybit.github.io/extension-gcp
   version: 1.2.27
@@ -34,28 +34,28 @@ dependencies:
   version: 1.2.48
 - name: steadybit-extension-host
   repository: https://steadybit.github.io/extension-host
-  version: 1.3.47
+  version: 1.3.48
 - name: steadybit-extension-http
   repository: https://steadybit.github.io/extension-http
-  version: 1.1.71
+  version: 1.1.72
 - name: steadybit-extension-instana
   repository: https://steadybit.github.io/extension-instana
   version: 1.1.48
 - name: steadybit-extension-istio
   repository: https://steadybit.github.io/extension-istio
-  version: 1.1.49
+  version: 1.1.50
 - name: steadybit-extension-jenkins
   repository: https://steadybit.github.io/extension-jenkins
   version: 1.0.42
 - name: steadybit-extension-jmeter
   repository: https://steadybit.github.io/extension-jmeter
-  version: 1.1.62
+  version: 1.1.63
 - name: steadybit-extension-jvm
   repository: https://steadybit.github.io/extension-jvm
-  version: 1.2.49
+  version: 1.2.50
 - name: steadybit-extension-k6
   repository: https://steadybit.github.io/extension-k6
-  version: 1.2.62
+  version: 1.2.63
 - name: steadybit-extension-kafka
   repository: https://steadybit.github.io/extension-kafka
   version: 1.0.73
@@ -64,7 +64,7 @@ dependencies:
   version: 1.7.50
 - name: steadybit-extension-kubernetes
   repository: https://steadybit.github.io/extension-kubernetes
-  version: 1.6.48
+  version: 1.6.49
 - name: steadybit-extension-loadtest
   repository: https://steadybit.github.io/extension-loadtest
   version: 1.0.70
@@ -79,18 +79,18 @@ dependencies:
   version: 1.5.66
 - name: steadybit-extension-rabbitmq
   repository: https://steadybit.github.io/extension-rabbitmq
-  version: 1.0.50
+  version: 1.0.51
 - name: steadybit-extension-redis
   repository: https://steadybit.github.io/extension-redis
-  version: 1.0.44
+  version: 1.0.45
 - name: steadybit-extension-splunk
   repository: https://steadybit.github.io/extension-splunk
   version: 1.0.41
 - name: steadybit-extension-splunk-platform
   repository: https://steadybit.github.io/extension-splunk-platform
-  version: 1.0.39
+  version: 1.0.40
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
-  version: 1.1.48
-digest: sha256:3b9b9219f2436b3789080f3713eec729df26627edf7d4cca85042eb42abef642
-generated: "2026-12-21T06:24:00.224702831Z"
+  version: 1.1.49
+digest: sha256:b67b4db07da5377f941ed1a482762788025c13bffe83bf04a4a00bdf2089b7ae
+generated: "2026-12-22T06:17:40.746766043Z"
