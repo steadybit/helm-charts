@@ -10,7 +10,7 @@ dependencies:
   version: 2.3.5
 - name: steadybit-extension-azure
   repository: https://steadybit.github.io/extension-azure
-  version: 1.1.64
+  version: 1.1.65
 - name: steadybit-extension-container
   repository: https://steadybit.github.io/extension-container
   version: 1.5.47
@@ -28,13 +28,13 @@ dependencies:
   version: 1.1.79
 - name: steadybit-extension-gcp
   repository: https://steadybit.github.io/extension-gcp
-  version: 1.2.27
+  version: 1.2.28
 - name: steadybit-extension-grafana
   repository: https://steadybit.github.io/extension-grafana
   version: 1.2.48
 - name: steadybit-extension-host
   repository: https://steadybit.github.io/extension-host
-  version: 1.3.48
+  version: 1.3.49
 - name: steadybit-extension-http
   repository: https://steadybit.github.io/extension-http
   version: 1.1.72
@@ -92,5 +92,5 @@ dependencies:
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
   version: 1.1.49
-digest: sha256:b67b4db07da5377f941ed1a482762788025c13bffe83bf04a4a00bdf2089b7ae
-generated: "2026-12-22T06:17:40.746766043Z"
+digest: sha256:6f62737928d7298951461b5a6f6bd9c6119143c8c9c4f75fdf2bf75e732ae62c
+generated: "2026-12-25T06:17:28.768938898Z"
