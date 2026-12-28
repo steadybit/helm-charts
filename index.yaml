@@ -2,6 +2,20 @@ apiVersion: v1
 entries:
   extensionlib:
   - apiVersion: v2
+    created: "2026-12-28T12:25:01.809477973Z"
+    description: Helm library for Steadybit extensions.
+    digest: 562c456e9736ad80ab7c910135bafeba3ed2401d9061f03a189edb22f01e9431
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    - email: ansgar.schulte@steadybit.com
+      name: ansgarschulte
+    name: extensionlib
+    type: library
+    urls:
+    - https://github.com/steadybit/helm-charts/releases/download/extensionlib-1.7.0/extensionlib-1.7.0.tgz
+    version: 1.7.0
+  - apiVersion: v2
     created: "2026-09-18T05:40:56.586008466Z"
     description: Helm library for Steadybit extensions.
     digest: b81f06fbdf568f760ad31e3ae422d215aec7affdc2a1a0bc1bb9dfafcbc8bd3a
@@ -96519,4 +96533,4 @@ entries:
     urls:
     - https://github.com/steadybit/helm-charts/releases/download/steadybit-platform-0.1.0/steadybit-platform-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-28T06:26:24.602046009Z"
+generated: "2026-12-28T12:25:01.810118998Z"
