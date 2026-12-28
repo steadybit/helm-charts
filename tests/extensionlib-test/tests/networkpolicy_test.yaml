@@ -1,0 +1,129 @@
+suite: extensionlib.networkPolicy
+templates:
+  - networkpolicy.yaml
+chart:
+  appVersion: 0.0.0
+  version: 0.0.0
+tests:
+  - it: renders nothing by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: admits only the agent of the release namespace to the extension port
+    set:
+      networkPolicy:
+        create: true
+    asserts:
+      - matchSnapshot: {}
+      - equal:
+          path: spec.ingress[0].from
+          value:
+            - podSelector:
+                matchLabels:
+                  steadybit.com/agent: "true"
+      - equal:
+          path: spec.ingress[0].ports
+          value:
+            - protocol: TCP
+              port: 8080
+      - notExists:
+          path: spec.ingress[1].from
+      - equal:
+          path: spec.ingress[1].ports
+          value:
+            - protocol: TCP
+              port: 8081
+      - lengthEqual:
+          path: spec.ingress
+          count: 2
+
+  - it: uses the configured agent selectors
+    set:
+      networkPolicy:
+        create: true
+        agent:
+          podSelector:
+            matchLabels:
+              app: my-agent
+          namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: steadybit-agent
+    asserts:
+      - matchSnapshot: {}
+
+  - it: appends extra ingress rules
+    set:
+      networkPolicy:
+        create: true
+        extraIngress:
+          - from:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: monitoring
+            ports:
+              - protocol: TCP
+                port: 8080
+    asserts:
+      - matchSnapshot: {}
+
+  - it: is created by global.networkPolicy.create when the local value is null
+    set:
+      global:
+        networkPolicy:
+          create: true
+      networkPolicy:
+        create: null
+    asserts:
+      - hasDocuments:
+          count: 1
+
+  - it: an explicit false takes precedence over global.networkPolicy.create
+    set:
+      global:
+        networkPolicy:
+          create: true
+      networkPolicy:
+        create: false
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: tolerates an empty global.networkPolicy
+    set:
+      global:
+        networkPolicy: null
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: renders empty agent selectors instead of the defaults
+    set:
+      networkPolicy:
+        create: true
+        agent:
+          podSelector: {}
+          namespaceSelector: {}
+    asserts:
+      - equal:
+          path: spec.ingress[0].from
+          value:
+            - podSelector: {}
+              namespaceSelector: {}
+
+  - it: rejects a non-boolean networkPolicy.create
+    set:
+      networkPolicy:
+        create: "true"
+    asserts:
+      - failedTemplate:
+          errorMessage: networkPolicy.create must be a boolean, got "true"
+
+  - it: rejects a non-boolean global.networkPolicy.create
+    set:
+      global:
+        networkPolicy:
+          create: "false"
+    asserts:
+      - failedTemplate:
+          errorMessage: global.networkPolicy.create must be a boolean, got "false"
