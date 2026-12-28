@@ -127,3 +127,24 @@ tests:
     asserts:
       - failedTemplate:
           errorMessage: global.networkPolicy.create must be a boolean, got "false"
+
+  - it: rejects an agent selector that is not a label selector
+    set:
+      networkPolicy:
+        create: true
+        agent:
+          podSelector: app=foo
+    asserts:
+      - failedTemplate:
+          errorMessage: networkPolicy.agent.podSelector must be a label selector, got "app=foo"
+
+  - it: a chart-level true takes precedence over a global false
+    set:
+      global:
+        networkPolicy:
+          create: false
+      networkPolicy:
+        create: true
+    asserts:
+      - hasDocuments:
+          count: 1

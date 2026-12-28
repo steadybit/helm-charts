@@ -33,6 +33,11 @@ Supported values of the consumer chart (all optional):
 {{- fail (printf "%s must be a boolean, got %s" $key (toJson $value)) -}}
 {{- end -}}
 {{- end -}}
+{{- range $key, $value := dict "networkPolicy.agent.podSelector" $agent.podSelector "networkPolicy.agent.namespaceSelector" $agent.namespaceSelector -}}
+{{- if not (or (kindIs "map" $value) (kindIs "invalid" $value)) -}}
+{{- fail (printf "%s must be a label selector, got %s" $key (toJson $value)) -}}
+{{- end -}}
+{{- end -}}
 {{- if $create -}}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
