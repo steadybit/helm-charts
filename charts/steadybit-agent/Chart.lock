@@ -40,16 +40,16 @@ dependencies:
   version: 1.1.72
 - name: steadybit-extension-instana
   repository: https://steadybit.github.io/extension-instana
-  version: 1.1.48
+  version: 1.1.49
 - name: steadybit-extension-istio
   repository: https://steadybit.github.io/extension-istio
   version: 1.1.50
 - name: steadybit-extension-jenkins
   repository: https://steadybit.github.io/extension-jenkins
-  version: 1.0.42
+  version: 1.0.43
 - name: steadybit-extension-jmeter
   repository: https://steadybit.github.io/extension-jmeter
-  version: 1.1.63
+  version: 1.1.64
 - name: steadybit-extension-jvm
   repository: https://steadybit.github.io/extension-jvm
   version: 1.2.50
@@ -76,21 +76,21 @@ dependencies:
   version: 1.7.60
 - name: steadybit-extension-prometheus
   repository: https://steadybit.github.io/extension-prometheus
-  version: 1.5.66
+  version: 1.5.67
 - name: steadybit-extension-rabbitmq
   repository: https://steadybit.github.io/extension-rabbitmq
   version: 1.0.51
 - name: steadybit-extension-redis
   repository: https://steadybit.github.io/extension-redis
-  version: 1.0.45
+  version: 1.0.46
 - name: steadybit-extension-splunk
   repository: https://steadybit.github.io/extension-splunk
-  version: 1.0.41
+  version: 1.0.42
 - name: steadybit-extension-splunk-platform
   repository: https://steadybit.github.io/extension-splunk-platform
   version: 1.0.40
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
   version: 1.1.49
-digest: sha256:6f62737928d7298951461b5a6f6bd9c6119143c8c9c4f75fdf2bf75e732ae62c
-generated: "2026-12-25T06:17:28.768938898Z"
+digest: sha256:11ffc1fb66a3b109270bfa09290c1c634686e24561325103ebdd7006dad5f57d
+generated: "2026-12-28T06:25:09.10018988Z"
