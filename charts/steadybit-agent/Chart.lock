@@ -1,96 +1,96 @@
 dependencies:
 - name: extensionlib
   repository: file://../extensionlib
-  version: 1.6.0
+  version: 1.7.0
 - name: steadybit-extension-appdynamics
   repository: https://steadybit.github.io/extension-appdynamics
-  version: 1.2.48
+  version: 1.2.50
 - name: steadybit-extension-aws
   repository: https://steadybit.github.io/extension-aws
-  version: 2.3.5
+  version: 2.3.7
 - name: steadybit-extension-azure
   repository: https://steadybit.github.io/extension-azure
-  version: 1.1.65
+  version: 1.1.66
 - name: steadybit-extension-container
   repository: https://steadybit.github.io/extension-container
-  version: 1.5.47
+  version: 1.5.49
 - name: steadybit-extension-datadog
   repository: https://steadybit.github.io/extension-datadog
-  version: 1.5.50
+  version: 1.5.52
 - name: steadybit-extension-debug
   repository: https://steadybit.github.io/extension-debug
   version: 1.0.50
 - name: steadybit-extension-dynatrace
   repository: https://steadybit.github.io/extension-dynatrace
-  version: 1.1.56
+  version: 1.1.58
 - name: steadybit-extension-gatling
   repository: https://steadybit.github.io/extension-gatling
-  version: 1.1.79
+  version: 1.1.81
 - name: steadybit-extension-gcp
   repository: https://steadybit.github.io/extension-gcp
-  version: 1.2.28
+  version: 1.2.30
 - name: steadybit-extension-grafana
   repository: https://steadybit.github.io/extension-grafana
-  version: 1.2.48
+  version: 1.2.50
 - name: steadybit-extension-host
   repository: https://steadybit.github.io/extension-host
   version: 1.3.49
 - name: steadybit-extension-http
   repository: https://steadybit.github.io/extension-http
-  version: 1.1.72
+  version: 1.1.73
 - name: steadybit-extension-instana
   repository: https://steadybit.github.io/extension-instana
-  version: 1.1.49
+  version: 1.1.50
 - name: steadybit-extension-istio
   repository: https://steadybit.github.io/extension-istio
-  version: 1.1.50
+  version: 1.1.52
 - name: steadybit-extension-jenkins
   repository: https://steadybit.github.io/extension-jenkins
-  version: 1.0.43
+  version: 1.0.44
 - name: steadybit-extension-jmeter
   repository: https://steadybit.github.io/extension-jmeter
-  version: 1.1.64
+  version: 1.1.65
 - name: steadybit-extension-jvm
   repository: https://steadybit.github.io/extension-jvm
-  version: 1.2.50
+  version: 1.2.51
 - name: steadybit-extension-k6
   repository: https://steadybit.github.io/extension-k6
-  version: 1.2.63
+  version: 1.2.65
 - name: steadybit-extension-kafka
   repository: https://steadybit.github.io/extension-kafka
-  version: 1.0.73
+  version: 1.0.74
 - name: steadybit-extension-kong
   repository: https://steadybit.github.io/extension-kong
-  version: 1.7.50
+  version: 1.7.52
 - name: steadybit-extension-kubernetes
   repository: https://steadybit.github.io/extension-kubernetes
-  version: 1.6.49
+  version: 1.6.51
 - name: steadybit-extension-loadtest
   repository: https://steadybit.github.io/extension-loadtest
-  version: 1.0.70
+  version: 1.0.71
 - name: steadybit-extension-newrelic
   repository: https://steadybit.github.io/extension-newrelic
-  version: 1.1.47
+  version: 1.1.49
 - name: steadybit-extension-postman
   repository: https://steadybit.github.io/extension-postman
-  version: 1.7.60
+  version: 1.7.61
 - name: steadybit-extension-prometheus
   repository: https://steadybit.github.io/extension-prometheus
-  version: 1.5.67
+  version: 1.5.68
 - name: steadybit-extension-rabbitmq
   repository: https://steadybit.github.io/extension-rabbitmq
-  version: 1.0.51
+  version: 1.0.53
 - name: steadybit-extension-redis
   repository: https://steadybit.github.io/extension-redis
-  version: 1.0.46
+  version: 1.0.47
 - name: steadybit-extension-splunk
   repository: https://steadybit.github.io/extension-splunk
-  version: 1.0.42
+  version: 1.0.43
 - name: steadybit-extension-splunk-platform
   repository: https://steadybit.github.io/extension-splunk-platform
-  version: 1.0.40
+  version: 1.0.42
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
-  version: 1.1.49
-digest: sha256:11ffc1fb66a3b109270bfa09290c1c634686e24561325103ebdd7006dad5f57d
-generated: "2026-12-28T06:25:09.10018988Z"
+  version: 1.1.51
+digest: sha256:39de75c79585a5dbd74c89ead1fb59ffabb4fa3715e28fc9477b8fcea1c762f3
+generated: "2026-12-29T06:17:19.291984454Z"
