@@ -6,7 +6,7 @@ An extension executes every request it receives on its extension port. Unless [m
 
 Set the Helm chart value `networkPolicy.create` to `true`.
 
-When the extensions are installed through the agent Helm chart, set `global.networkPolicy.create` to `true` to create the policy for all bundled extensions whose chart offers it. A single extension can deviate from the global value, e.g. with `extension-kubernetes.networkPolicy.create=false`.
+When the extensions are installed through the agent Helm chart, set `global.networkPolicy.create` to `true` to create the policy for all bundled extensions whose chart offers it and [for the agent](#agent-network-policy). A single extension can deviate from the global value, e.g. with `extension-kubernetes.networkPolicy.create=false`.
 
 The policy
 
@@ -53,4 +53,24 @@ networkPolicy:
       ports:
         - protocol: TCP
           port: 8088
+```
+
+## Agent Network Policy
+
+The agent Helm chart creates a NetworkPolicy for the agent pods if `networkPolicy.create` or `global.networkPolicy.create` is `true`. It admits nobody: the agent connects to the platform and to the extensions itself, and the extension auto-registration runs inside the agent pod.
+
+ - The kubelet probes use the agent's port as well. They arrive from the node of the pod, which network plugins admit regardless of network policies.
+ - Everything else that calls the agent's port from another pod needs a rule in `networkPolicy.extraIngress`, e.g. Prometheus scraping the agent or tooling that calls the agent's `/extensions` API:
+
+```yaml
+networkPolicy:
+  create: true
+  extraIngress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 42899
 ```

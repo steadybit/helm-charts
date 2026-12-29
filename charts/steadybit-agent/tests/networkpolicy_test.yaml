@@ -1,0 +1,44 @@
+templates:
+  - networkpolicy.yaml
+chart:
+  appVersion: 0.0.0
+  version: 0.0.0
+tests:
+  - it: should not render the network policy by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render a network policy without ingress rules if enabled globally
+    set:
+      global:
+        networkPolicy:
+          create: true
+    asserts:
+      - matchSnapshot: { }
+
+  - it: should not render the network policy if disabled for the agent
+    set:
+      global:
+        networkPolicy:
+          create: true
+      networkPolicy:
+        create: false
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render the additional ingress rules
+    set:
+      networkPolicy:
+        create: true
+        extraIngress:
+          - from:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: monitoring
+            ports:
+              - protocol: TCP
+                port: 42899
+    asserts:
+      - matchSnapshot: { }
