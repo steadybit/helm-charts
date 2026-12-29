@@ -17,6 +17,10 @@ global:
     pullPolicy: null
     # global.image.pullSecrets -- Default pull secrets for all images. Can be overridden per image.
     pullSecrets: []
+  networkPolicy:
+    # global.networkPolicy.create -- Create NetworkPolicies for the agent and all extensions whose chart offers one: only the agent reaches the extensions, nobody reaches the agent.
+    #  Only has an effect if the cluster's network plugin enforces network policies. Can be overridden via networkPolicy.create and <extension>.networkPolicy.create.
+    create: null
 
 agent:
   # agent.key -- The secret token which your agent uses to authenticate to steadybit's servers.
@@ -264,6 +268,13 @@ image:
   pullPolicy: Always
   # image.pullSecrets -- List of image pull secret names.
   pullSecrets: []
+
+networkPolicy:
+  # networkPolicy.create -- Create a NetworkPolicy that admits nobody to the agent pods except the peers listed in networkPolicy.extraIngress. Defaults to global.networkPolicy.create or false.
+  #  The kubelet probes need no rule with most network plugins, as they arrive from the pod's node. If the probes fail with the policy, add a rule for the node addresses to networkPolicy.extraIngress.
+  create: null
+  # networkPolicy.extraIngress -- Ingress rules of the NetworkPolicy. Prometheus needs one to scrape the agent's port, which the pod advertises by default (agent.prometheus.scrape).
+  extraIngress: []
 
 # priorityClassName -- The name of an existing PriorityClass to assign to agent pods. Overrides global.priorityClassName for the agent.
 priorityClassName: null

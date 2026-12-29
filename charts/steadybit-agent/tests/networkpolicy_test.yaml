@@ -1,0 +1,79 @@
+templates:
+  - networkpolicy.yaml
+chart:
+  appVersion: 0.0.0
+  version: 0.0.0
+tests:
+  - it: should not render the network policy by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render a network policy without ingress rules if enabled globally
+    set:
+      global:
+        networkPolicy:
+          create: true
+    asserts:
+      - matchSnapshot: { }
+
+  - it: should not render the network policy if disabled for the agent
+    set:
+      global:
+        networkPolicy:
+          create: true
+      networkPolicy:
+        create: false
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render the additional ingress rules
+    set:
+      networkPolicy:
+        create: true
+        extraIngress:
+          - from:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: monitoring
+            ports:
+              - protocol: TCP
+                port: 42899
+    asserts:
+      - matchSnapshot: { }
+
+  - it: should render the network policy if enabled for the agent and disabled globally
+    set:
+      global:
+        networkPolicy:
+          create: false
+      networkPolicy:
+        create: true
+        extraIngress: null
+    asserts:
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: spec.ingress
+          value: []
+
+  - it: should select the pods of the agent workload
+    set:
+      nameOverride: custom
+      networkPolicy:
+        create: true
+    asserts:
+      - equal:
+          path: spec.podSelector.matchLabels
+          value:
+            app.kubernetes.io/name: custom
+            app.kubernetes.io/instance: RELEASE-NAME
+
+  - it: should fail if create is not a boolean
+    set:
+      networkPolicy:
+        create: "false"
+    asserts:
+      - failedTemplate:
+          errorMessage: networkPolicy.create must be a boolean, got "false"

@@ -1,0 +1,28 @@
+{{- $create := false -}}
+{{- $globalNetworkPolicy := (dig "networkPolicy" dict (.Values.global | default dict)) | default dict -}}
+{{- /* range visits the keys in alphabetical order, so the chart-level value is applied last and wins */ -}}
+{{- range $key, $value := dict "global.networkPolicy.create" $globalNetworkPolicy.create "networkPolicy.create" .Values.networkPolicy.create -}}
+{{- if kindIs "bool" $value -}}
+{{- $create = $value -}}
+{{- else if not (kindIs "invalid" $value) -}}
+{{- fail (printf "%s must be a boolean, got %s" $key (toJson $value)) -}}
+{{- end -}}
+{{- end -}}
+{{- if $create }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "steadybit-agent.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "steadybit-agent.commonLabels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "steadybit-agent.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+  {{- /* No rule for the kubelet probes: they share the port with the agent's API and arrive from the pod's own node, which most network plugins admit regardless of policies. */}}
+  ingress:
+    {{- toYaml (.Values.networkPolicy.extraIngress | default list) | nindent 4 }}
+{{- end }}
