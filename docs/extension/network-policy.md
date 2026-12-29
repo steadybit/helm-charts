@@ -59,8 +59,8 @@ networkPolicy:
 
 The agent Helm chart creates a NetworkPolicy for the agent pods if `networkPolicy.create` or `global.networkPolicy.create` is `true`. It admits nobody: the agent connects to the platform and to the extensions itself, and the extension auto-registration runs inside the agent pod.
 
- - The kubelet probes use the agent's port as well. They arrive from the node of the pod, which network plugins admit regardless of network policies.
- - Everything else that calls the agent's port from another pod needs a rule in `networkPolicy.extraIngress`, e.g. Prometheus scraping the agent or tooling that calls the agent's `/extensions` API:
+ - The kubelet probes use the agent's port as well. They arrive from the node of the pod, which most network plugins admit regardless of network policies. If the agent pod does not become ready with the policy, add a rule with an `ipBlock` for the node addresses to `networkPolicy.extraIngress`, or set `networkPolicy.create` to `false` for the agent.
+ - Everything else that calls the agent's port from another pod needs a rule in `networkPolicy.extraIngress`, e.g. tooling that calls the agent's `/extensions` API, or Prometheus: the agent pod advertises its metrics through the `prometheus.io/scrape` annotation by default, and the scrape fails without a rule:
 
 ```yaml
 networkPolicy:

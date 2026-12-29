@@ -271,8 +271,9 @@ image:
 
 networkPolicy:
   # networkPolicy.create -- Create a NetworkPolicy that admits nobody to the agent pods except the peers listed in networkPolicy.extraIngress. Defaults to global.networkPolicy.create or false.
+  #  The kubelet probes need no rule with most network plugins, as they arrive from the pod's node. If the probes fail with the policy, add a rule for the node addresses to networkPolicy.extraIngress.
   create: null
-  # networkPolicy.extraIngress -- Ingress rules of the NetworkPolicy, e.g. to let Prometheus scrape the agent's port.
+  # networkPolicy.extraIngress -- Ingress rules of the NetworkPolicy. Prometheus needs one to scrape the agent's port, which the pod advertises by default (agent.prometheus.scrape).
   extraIngress: []
 
 # priorityClassName -- The name of an existing PriorityClass to assign to agent pods. Overrides global.priorityClassName for the agent.
