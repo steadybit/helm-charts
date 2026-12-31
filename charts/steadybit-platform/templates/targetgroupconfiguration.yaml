@@ -1,7 +1,8 @@
 {{- if .Values.httpRoute.enabled -}}
 {{- $fullName := include "steadybit-platform.fullname" . -}}
 {{- $healthCheckPort := ternary "ingress-port" "ui-port" .Values.platform.portSplit.enabled -}}
-apiVersion: gateway.k8s.aws/v1beta1
+{{- /* v1 is only served by the AWS Load Balancer Controller CRDs >= v3.5.0 */}}
+apiVersion: {{ ternary "gateway.k8s.aws/v1" "gateway.k8s.aws/v1beta1" (.Capabilities.APIVersions.Has "gateway.k8s.aws/v1/TargetGroupConfiguration") }}
 kind: TargetGroupConfiguration
 metadata:
   name: {{ $fullName }}-tgc
