@@ -8,6 +8,23 @@ tests:
     asserts:
       - hasDocuments:
           count: 0
+  - it: should use v1 when the cluster serves it
+    capabilities:
+      apiVersions:
+        - gateway.k8s.aws/v1/TargetGroupConfiguration
+    set:
+      httpRoute:
+        enabled: true
+    asserts:
+      - isAPIVersion:
+          of: gateway.k8s.aws/v1
+  - it: should fall back to v1beta1 when the cluster does not serve v1
+    set:
+      httpRoute:
+        enabled: true
+    asserts:
+      - isAPIVersion:
+          of: gateway.k8s.aws/v1beta1
   - it: should set only defaultConfiguration when no ws override is given
     set:
       httpRoute:
