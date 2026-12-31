@@ -73,7 +73,7 @@ dependencies:
   version: 1.1.49
 - name: steadybit-extension-postman
   repository: https://steadybit.github.io/extension-postman
-  version: 1.7.61
+  version: 1.7.62
 - name: steadybit-extension-prometheus
   repository: https://steadybit.github.io/extension-prometheus
   version: 1.5.68
@@ -92,5 +92,5 @@ dependencies:
 - name: steadybit-extension-stackstate
   repository: https://steadybit.github.io/extension-stackstate
   version: 1.1.51
-digest: sha256:f9ffbe6e0569b538d2ace1b36ed58ccd4cc80c13b20bd1130f9b90032a5e3f82
-generated: "2026-12-30T06:17:08.371455537Z"
+digest: sha256:23541758125e0fcd3d22ac5b22945013fac4c9391f220fc91e0440df16054288
+generated: "2026-12-31T06:17:36.614350688Z"
